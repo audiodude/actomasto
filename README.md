@@ -628,6 +628,24 @@ stay stopped and disabled, as paused by the user before this refresh. See the
 [verification record](verification/dependencies-20261120-stable1901.json).
 Development assisted by AI (Claude).
 
+### November 30 stable 19.4.0 dependency refresh
+
+The `update-stable1940` worktree starts from `bcf252b` (`update-stable1901`,
+the installed 19.0.1 stack). `uv lock --upgrade` updates certifi, charset-normalizer,
+packaging and PyYAML within the existing constraints (20 packages); `uv sync
+--frozen` and `uv build` succeed. All 434 tests pass against Funes
+`07fa0e5e8d8f6be947292231efeb64e5e5f41b1e` (15 merged upstream commits plus a
+dependency refresh), installed at
+`~/.local/lib/funes-source/07fa0e5e8d8f6be947292231efeb64e5e5f41b1e/funes`. On
+one copied inventory snapshot of 1,290 OMP sources, the previous and new reader
+report the same outcomes (31 `unknown_content_schema`). The collector and
+daily/weekly briefing units now run
+`.worktrees/update-stable1940/.venv/bin/actomasto`, and `config.toml`,
+`briefings.json` and the source-refresh wrapper pin that Funes build; the units
+stay stopped and disabled, as the user asked. See the
+[verification record](verification/dependencies-20261130-stable1940.json).
+Development assisted by AI (Claude).
+
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
 · [Funes integration](funes-integration-plan.md)
 · [Verification records](verification/)

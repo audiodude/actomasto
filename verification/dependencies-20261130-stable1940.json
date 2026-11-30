@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "assistance": "Claude",
+  "stack_target": "OMP 19.4.0",
+  "base_revision": "bcf252b",
+  "base_choice": "update-stable1901 (bcf252b) is the installed 19.0.1 stack",
+  "dependency_refresh": {
+    "command": "uv lock --upgrade",
+    "resolved_packages": 20,
+    "changes": {
+      "certifi": "2026.10.23 -> 2026.11.20",
+      "charset-normalizer": "3.5.2 -> 3.5.3",
+      "packaging": "26.3 -> 26.4",
+      "pyyaml": "6.0.3 -> 6.0.4"
+    },
+    "lock_changed": true,
+    "python": "3.13.12",
+    "installation_command": "uv sync --frozen",
+    "executable": "/home/tmoney/code/vibes/actomasto/.worktrees/update-stable1940/.venv/bin/actomasto"
+  },
+  "build": {
+    "command": "uv build",
+    "result": "Successfully built source distribution and wheel"
+  },
+  "tests": {
+    "command": "FUNES_TEST_BIN=/home/tmoney/.local/lib/funes-source/07fa0e5e8d8f6be947292231efeb64e5e5f41b1e/funes uv run --frozen pytest -q",
+    "passed": 434,
+    "failed": 0,
+    "funes_revision": "07fa0e5e8d8f6be947292231efeb64e5e5f41b1e",
+    "funes_binary_sha256": "644456fdeecf3215933c0ea447e381a3ceeef64a60f78c542bbe17f4c120424a"
+  },
+  "cli_smoke": {
+    "isolation": "Temporary HOME and XDG directories",
+    "commands": [
+      "actomasto --help",
+      "actomasto briefing --help",
+      "actomasto status --json",
+      "actomasto list --json"
+    ],
+    "all_exit_codes": 0
+  },
+  "funes_source_health": {
+    "probe": "turns(offset 0, limit 1) status per enumerated present OMP source on one snapshot of a copied corpus",
+    "omp_sources": 1290,
+    "before": {
+      "funes_revision": "fc3aac564e0ed94637cafe4c0183afc16a7b05ab",
+      "complete": 1150,
+      "incomplete_turn": 88,
+      "unknown_content_schema": 31,
+      "missing_session_header": 13,
+      "incomplete_write": 6,
+      "source_changed": 2
+    },
+    "after": {
+      "funes_revision": "07fa0e5e8d8f6be947292231efeb64e5e5f41b1e",
+      "complete": 1150,
+      "incomplete_turn": 88,
+      "unknown_content_schema": 31,
+      "missing_session_header": 14,
+      "incomplete_write": 6,
+      "source_changed": 1
+    },
+    "note": "source_changed and missing_session_header differ by one live transcript between the two passes; the Funes change merges 15 upstream commits and refreshes dependencies, with no OMP reader change"
+  },
+  "service_cutover": {
+    "collector": "actomasto.service ExecStart -> update-stable1940 executable; left stopped and disabled (paused by the user; kept paused at the user's request on 2026-11-30)",
+    "daily": "actomasto-briefing-daily.service ExecStart -> update-stable1940 executable; timer left disabled per user pause, not run manually",
+    "weekly": "actomasto-briefing-weekly.service ExecStart -> update-stable1940 executable; timer left disabled per user pause, not run manually",
+    "collector_pin": "~/.config/actomasto/config.toml [funes].executable -> 07fa0e5e build",
+    "briefing_pin": "~/.config/actomasto/briefings.json funes.executable -> 07fa0e5e build",
+    "source_exporter": "~/.local/lib/funes-source/refresh-actomasto -> 07fa0e5e build; one manual wrapper run succeeded with 1322 sources; funes-source-refresh.timer left disabled per user pause",
+    "backups": "~/.local/state/omp-funes-updates/stable1940/actomasto/"
+  },
+  "safety": {
+    "mastodon_posting": false,
+    "email_sent": false,
+    "hugging_face_uploads_or_publication": false,
+    "memory_uploads_or_publication": false
+  }
+}
