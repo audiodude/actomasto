@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "assistance": "Claude",
+  "stack_target": "OMP 19.4.1",
+  "base_revision": "4234ab6",
+  "base_choice": "update-stable1940 (4234ab6) is the installed 19.4.0 stack",
+  "dependency_refresh": {
+    "command": "uv lock --upgrade",
+    "resolved_packages": 20,
+    "changes": {},
+    "lock_changed": false,
+    "python": "3.13.12",
+    "installation_command": "uv sync --frozen",
+    "executable": "/home/tmoney/code/vibes/actomasto/.worktrees/update-stable1941/.venv/bin/actomasto"
+  },
+  "build": {
+    "command": "uv build",
+    "result": "succeeded"
+  },
+  "tests": {
+    "command": "FUNES_TEST_BIN=/home/tmoney/.local/lib/funes-source/2595b78e366ff282acba0ae20718017d4452c3fc/funes uv run --frozen pytest -q",
+    "passed": 434,
+    "failed": 0,
+    "funes_revision": "2595b78e366ff282acba0ae20718017d4452c3fc",
+    "funes_binary_sha256": "06b8075d0bef5510a1f00b1e8a78799c9a702c21b53fbcaef6dbfdf430dadebf"
+  },
+  "cli_smoke": {
+    "isolation": "Temporary HOME and XDG directories",
+    "commands": [
+      "actomasto --help",
+      "actomasto briefing --help",
+      "actomasto status --json",
+      "actomasto list --json"
+    ],
+    "all_exit_codes": 0
+  },
+  "funes_source_health": {
+    "probe": "turns(offset 0, limit 1) status per enumerated present OMP source on one snapshot of a copied corpus",
+    "omp_sources": 1350,
+    "before": {
+      "funes_revision": "87289b308377384d236d13482a087b30b94bae58",
+      "complete": 1150,
+      "incomplete_turn": 87,
+      "unknown_content_schema": 79,
+      "missing_session_header": 28,
+      "incomplete_write": 6
+    },
+    "after": {
+      "funes_revision": "2595b78e366ff282acba0ae20718017d4452c3fc",
+      "complete": 1194,
+      "incomplete_turn": 91,
+      "unknown_content_schema": 31,
+      "missing_session_header": 28,
+      "incomplete_write": 6
+    },
+    "note": "the new reader accepts OMP assistant requestId and child session_init parentToolCallId; 48 sources move out of unknown_content_schema"
+  },
+  "service_cutover": {
+    "collector": "actomasto.service ExecStart -> update-stable1941 executable; left stopped and disabled (paused by the user)",
+    "daily": "actomasto-briefing-daily.service ExecStart -> update-stable1941 executable; timer left disabled per user pause, not run manually",
+    "weekly": "actomasto-briefing-weekly.service ExecStart -> update-stable1941 executable; timer left disabled per user pause, not run manually",
+    "collector_pin": "~/.config/actomasto/config.toml [funes].executable -> 2595b78e build",
+    "briefing_pin": "~/.config/actomasto/briefings.json funes.executable -> 2595b78e build",
+    "source_exporter": "~/.local/lib/funes-source/refresh-actomasto -> 2595b78e build; one manual wrapper run succeeded with 1383 sources; funes-source-refresh.timer left disabled per user pause",
+    "backups": "~/.local/state/omp-funes-updates/stable1941/actomasto/"
+  },
+  "safety": {
+    "mastodon_posting": false,
+    "email_sent": false,
+    "hugging_face_uploads_or_publication": false,
+    "memory_uploads_or_publication": false
+  }
+}
