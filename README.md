@@ -664,6 +664,25 @@ stay stopped and disabled, as the user asked. See the
 [verification record](verification/dependencies-20261202-stable1941.json).
 Development assisted by AI (Claude).
 
+### December 4 stable 19.4.4 dependency refresh
+
+The `update-stable1944` worktree starts from `e42b5d4` (`update-stable1941`,
+the installed 19.4.1 stack). `uv lock --upgrade` moves `idna` from 3.20 to
+3.21 (20 packages); `uv sync --frozen` and `uv build` succeed. All 434 tests
+pass against Funes `b5f249797c0c6021db523747970f3600e45cd375` (11 merged
+upstream commits, a dependency refresh, and acceptance of the OMP 19.4.4
+`richText`, `errorModelScoped`, `sampling_change` and child `memory` fields),
+installed at
+`~/.local/lib/funes-source/b5f249797c0c6021db523747970f3600e45cd375/funes`. On
+one copied inventory snapshot of 1,370 OMP sources, the only 19.4.4 transcript
+moves from `unknown_content_schema` to complete (33 to 32). The collector and
+daily/weekly briefing units now run
+`.worktrees/update-stable1944/.venv/bin/actomasto`, and `config.toml`,
+`briefings.json` and the source-refresh wrapper pin that Funes build; the units
+stay stopped and disabled, as the user asked. See the
+[verification record](verification/dependencies-20261204-stable1944.json).
+Development assisted by AI (Claude).
+
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
 · [Funes integration](funes-integration-plan.md)
 · [Verification records](verification/)
