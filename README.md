@@ -683,6 +683,23 @@ stay stopped and disabled, as the user asked. See the
 [verification record](verification/dependencies-20261204-stable1944.json).
 Development assisted by AI (Claude).
 
+### December 7 stable 19.4.8 dependency refresh
+
+The `update-stable1948` worktree starts from `bf092b8` (`update-stable1944`,
+the installed 19.4.4 stack). `uv lock --upgrade` changes nothing (20
+packages); `uv sync --frozen` and `uv build` succeed. All 434 tests pass
+against Funes `63f415dfbe7beef3c9c98decddb7d563cc0ca7f4` (a dependency refresh
+and acceptance of the OMP 19.4.8 child `skills`, `hiddenSkills` and
+`taskEffortCeiling` fields), installed at
+`~/.local/lib/funes-source/63f415dfbe7beef3c9c98decddb7d563cc0ca7f4/funes`. On
+one copied inventory snapshot of 1,414 OMP sources both Funes builds report the
+same outcomes. The collector and daily/weekly briefing units now run
+`.worktrees/update-stable1948/.venv/bin/actomasto`, and `config.toml`,
+`briefings.json` and the source-refresh wrapper pin that Funes build; the units
+stay stopped and disabled, as the user asked. See the
+[verification record](verification/dependencies-20261207-stable1948.json).
+Development assisted by AI (Claude).
+
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
 · [Funes integration](funes-integration-plan.md)
 · [Verification records](verification/)
