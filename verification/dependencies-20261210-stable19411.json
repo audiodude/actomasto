@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "assistance": "Claude",
+  "stack_target": "OMP 19.4.11",
+  "base_revision": "8cdd7f2",
+  "base_choice": "update-stable1948 (8cdd7f2) is the installed 19.4.8 stack",
+  "dependency_refresh": {
+    "command": "uv lock --upgrade",
+    "resolved_packages": 20,
+    "changes": {},
+    "lock_changed": false,
+    "python": "3.13.12",
+    "installation_command": "uv sync --frozen",
+    "executable": "/home/tmoney/code/vibes/actomasto/.worktrees/update-stable19411/.venv/bin/actomasto"
+  },
+  "build": {
+    "command": "uv build",
+    "result": "succeeded"
+  },
+  "tests": {
+    "command": "FUNES_TEST_BIN=/home/tmoney/.local/lib/funes-source/8444d01b4b556e35474a034903722606af78ddb3/funes uv run --frozen pytest -q",
+    "passed": 434,
+    "failed": 0,
+    "funes_revision": "8444d01b4b556e35474a034903722606af78ddb3",
+    "funes_binary_sha256": "fa17274850462e77603f29b212fcf30266476ce7c03b789a2a56f5dd22aeda21"
+  },
+  "cli_smoke": {
+    "isolation": "Temporary HOME and XDG directories",
+    "commands": [
+      "actomasto --help",
+      "actomasto briefing --help",
+      "actomasto status --json",
+      "actomasto list --json"
+    ],
+    "all_exit_codes": 0
+  },
+  "funes_source_health": {
+    "probe": "turns(offset 0, limit 1) status per enumerated present OMP source on one snapshot of a copied corpus",
+    "omp_sources": 1422,
+    "before": {
+      "funes_revision": "63f415dfbe7beef3c9c98decddb7d563cc0ca7f4",
+      "complete": 1251,
+      "incomplete_turn": 90,
+      "unknown_content_schema": 32,
+      "missing_session_header": 42,
+      "incomplete_write": 6,
+      "oversized_source": 1
+    },
+    "after": {
+      "funes_revision": "8444d01b4b556e35474a034903722606af78ddb3",
+      "complete": 1251,
+      "incomplete_turn": 90,
+      "unknown_content_schema": 32,
+      "missing_session_header": 42,
+      "incomplete_write": 6,
+      "oversized_source": 1
+    },
+    "note": "identical per-source outcomes; the new reader additionally accepts OMP 19.4.11 child session_init mcpServers and cacheRetention, assistant errorInternal, providerRetries and longestSilenceMs, and toolResult collapsedAt, which no transcript in the snapshot carries yet"
+  },
+  "service_cutover": {
+    "collector": "actomasto.service ExecStart -> update-stable19411 executable; left stopped and disabled (paused by the user)",
+    "daily": "actomasto-briefing-daily.service ExecStart -> update-stable19411 executable; timer left disabled per user pause, not run manually",
+    "weekly": "actomasto-briefing-weekly.service ExecStart -> update-stable19411 executable; timer left disabled per user pause, not run manually",
+    "collector_pin": "~/.config/actomasto/config.toml [funes].executable -> 8444d01b build",
+    "briefing_pin": "~/.config/actomasto/briefings.json funes.executable -> 8444d01b build",
+    "source_exporter": "~/.local/lib/funes-source/refresh-actomasto -> 8444d01b build; one manual wrapper run succeeded with 1459 sources (1427 omp, 23 codex, 9 claude), coverage current; funes-source-refresh.timer left disabled per user pause",
+    "backups": "~/.local/state/omp-funes-updates/stable19411/actomasto/"
+  },
+  "safety": {
+    "mastodon_posting": false,
+    "email_sent": false,
+    "hugging_face_uploads_or_publication": false,
+    "memory_uploads_or_publication": false
+  }
+}
