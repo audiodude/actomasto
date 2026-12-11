@@ -700,6 +700,24 @@ stay stopped and disabled, as the user asked. See the
 [verification record](verification/dependencies-20261207-stable1948.json).
 Development assisted by AI (Claude).
 
+### December 10 stable 19.4.11 dependency refresh
+
+The `update-stable19411` worktree starts from `8cdd7f2` (`update-stable1948`,
+the installed 19.4.8 stack). `uv lock --upgrade` changes nothing (20
+packages); `uv sync --frozen` and `uv build` succeed. All 434 tests pass
+against Funes `8444d01b4b556e35474a034903722606af78ddb3` (17 merged upstream
+commits, a dependency refresh and acceptance of the new OMP 19.4.11 child and
+reply fields), installed at
+`~/.local/lib/funes-source/8444d01b4b556e35474a034903722606af78ddb3/funes`. On
+one copied inventory snapshot of 1,422 OMP sources both Funes builds report the
+same outcomes. The collector and daily/weekly briefing units now run
+`.worktrees/update-stable19411/.venv/bin/actomasto`, and `config.toml`,
+`briefings.json` and the source-refresh wrapper pin that Funes build; the units
+stay stopped and disabled, as the user asked. One manual source refresh
+succeeded (1,459 sources). See the
+[verification record](verification/dependencies-20261210-stable19411.json).
+Development assisted by AI (Claude).
+
 ### December 11 stable 19.5.1 dependency refresh
 
 The `update-stable1951` worktree starts from `ac8ee96` (`update-stable19411`,
@@ -718,24 +736,6 @@ build. The collector and daily/weekly briefing units now run
 stay stopped and disabled, as the user asked. One manual source refresh
 succeeded (1,465 sources). See the
 [verification record](verification/dependencies-20261211-stable1951.json).
-Development assisted by AI (Claude).
-
-### December 10 stable 19.4.11 dependency refresh
-
-The `update-stable19411` worktree starts from `8cdd7f2` (`update-stable1948`,
-the installed 19.4.8 stack). `uv lock --upgrade` changes nothing (20
-packages); `uv sync --frozen` and `uv build` succeed. All 434 tests pass
-against Funes `8444d01b4b556e35474a034903722606af78ddb3` (17 merged upstream
-commits, a dependency refresh and acceptance of the new OMP 19.4.11 child and
-reply fields), installed at
-`~/.local/lib/funes-source/8444d01b4b556e35474a034903722606af78ddb3/funes`. On
-one copied inventory snapshot of 1,422 OMP sources both Funes builds report the
-same outcomes. The collector and daily/weekly briefing units now run
-`.worktrees/update-stable19411/.venv/bin/actomasto`, and `config.toml`,
-`briefings.json` and the source-refresh wrapper pin that Funes build; the units
-stay stopped and disabled, as the user asked. One manual source refresh
-succeeded (1,459 sources). See the
-[verification record](verification/dependencies-20261210-stable19411.json).
 Development assisted by AI (Claude).
 
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
