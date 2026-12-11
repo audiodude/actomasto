@@ -700,6 +700,26 @@ stay stopped and disabled, as the user asked. See the
 [verification record](verification/dependencies-20261207-stable1948.json).
 Development assisted by AI (Claude).
 
+### December 11 stable 19.5.1 dependency refresh
+
+The `update-stable1951` worktree starts from `ac8ee96` (`update-stable19411`,
+the installed 19.4.11 stack). `uv lock --upgrade` moves `idna` 3.21 → 3.22
+(20 packages); `uv sync --frozen` and `uv build` succeed. All 434 tests pass
+against Funes `84c80f4ec57ed501c6d08e422b567d9868743227` (9 merged upstream
+commits including lance 15, a dependency refresh and acceptance of the new
+OMP 19.5.1 child `context`, `collapsedStub` and `refusalTimeline` fields),
+installed at
+`~/.local/lib/funes-source/84c80f4ec57ed501c6d08e422b567d9868743227/funes`. On
+one copied inventory snapshot of 1,432 OMP sources both Funes builds report the
+same outcomes; a real 19.5.1 subagent transcript is only readable by the new
+build. The collector and daily/weekly briefing units now run
+`.worktrees/update-stable1951/.venv/bin/actomasto`, and `config.toml`,
+`briefings.json` and the source-refresh wrapper pin that Funes build; the units
+stay stopped and disabled, as the user asked. One manual source refresh
+succeeded (1,465 sources). See the
+[verification record](verification/dependencies-20261211-stable1951.json).
+Development assisted by AI (Claude).
+
 ### December 10 stable 19.4.11 dependency refresh
 
 The `update-stable19411` worktree starts from `8cdd7f2` (`update-stable1948`,
