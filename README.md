@@ -738,6 +738,25 @@ succeeded (1,465 sources). See the
 [verification record](verification/dependencies-20261211-stable1951.json).
 Development assisted by AI (Claude).
 
+### December 13 stable 19.6.0 dependency refresh
+
+The `update-stable1960` worktree starts from `b06db0b` (`update-stable1951`,
+the installed 19.5.1 stack). `uv lock --upgrade` changes nothing (20
+packages); `uv sync --frozen` and `uv build` succeed. All 434 tests pass
+against Funes `6d501a68cc5484095169ab2f2e93fcd047d3c270` (a dependency
+refresh and acceptance of OMP 19.6.0 user `audio` and `video` content
+blocks), installed at
+`~/.local/lib/funes-source/6d501a68cc5484095169ab2f2e93fcd047d3c270/funes`. On
+one copied inventory snapshot of 1,446 OMP sources both Funes builds report the
+same outcomes; a real 19.6.0 transcript with audio and video is only readable
+by the new build. The collector and daily/weekly briefing units now run
+`.worktrees/update-stable1960/.venv/bin/actomasto`, and `config.toml`,
+`briefings.json` and the source-refresh wrapper pin that Funes build; the units
+stay stopped and disabled, as the user asked. One manual source refresh
+succeeded (1,480 sources). See the
+[verification record](verification/dependencies-20261213-stable1960.json).
+Development assisted by AI (Claude).
+
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
 · [Funes integration](funes-integration-plan.md)
 · [Verification records](verification/)
