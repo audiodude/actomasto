@@ -757,6 +757,25 @@ succeeded (1,480 sources). See the
 [verification record](verification/dependencies-20261213-stable1960.json).
 Development assisted by AI (Claude).
 
+### December 15 stable 19.7.0 dependency refresh
+
+The `update-stable1970` worktree starts from `d2026ba` (`update-stable1960`,
+the installed 19.6.0 stack). `uv lock --upgrade` moves PyYAML to 6.0.5 and
+urllib3 to 2.8.1 (20 packages); `uv sync --frozen` and `uv build` succeed.
+All 434 tests pass against Funes `b05427ffdfc9d46884604d6b697d54ee24ec3b58`
+(a dependency refresh and acceptance of OMP 19.7.0 `model_preset` entries
+and assistant `responsesToolControls`), installed at
+`~/.local/lib/funes-source/b05427ffdfc9d46884604d6b697d54ee24ec3b58/funes`. On
+one copied inventory snapshot of 1,456 OMP sources both Funes builds report the
+same outcomes; a 19.7.0 transcript with a model preset and Responses tool
+controls is only readable by the new build. The collector and daily/weekly
+briefing units now run `.worktrees/update-stable1970/.venv/bin/actomasto`, and
+`config.toml`, `briefings.json` and the source-refresh wrapper pin that Funes
+build; the units stay stopped and disabled, as the user asked. One manual
+source refresh succeeded (1,490 sources). See the
+[verification record](verification/dependencies-20261215-stable1970.json).
+Development assisted by AI (Claude).
+
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
 · [Funes integration](funes-integration-plan.md)
 · [Verification records](verification/)
