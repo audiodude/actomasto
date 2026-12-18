@@ -58,6 +58,15 @@
     },
     "note": "identical per-source outcomes; OMP 19.8.2 adds only the btw-inject custom_message entry, which both builds read as complete and skip like other custom messages"
   },
+  "service_cutover": {
+    "collector": "actomasto.service ExecStart -> update-stable1982 executable; left stopped and disabled (paused by the user)",
+    "daily": "actomasto-briefing-daily.service ExecStart -> update-stable1982 executable; timer left disabled per user pause, not run manually",
+    "weekly": "actomasto-briefing-weekly.service ExecStart -> update-stable1982 executable; timer left disabled per user pause, not run manually",
+    "collector_pin": "~/.config/actomasto/config.toml [funes].executable -> cbedec6b build",
+    "briefing_pin": "~/.config/actomasto/briefings.json funes.executable -> cbedec6b build",
+    "source_exporter": "~/.local/lib/funes-source/refresh-actomasto -> cbedec6b build; one manual wrapper run succeeded with 1514 sources (1480 omp, 23 codex, 11 claude), coverage current; funes-source-refresh.timer left disabled per user pause",
+    "backups": "~/.local/state/omp-funes-updates/stable1982/actomasto/"
+  },
   "safety": {
     "mastodon_posting": false,
     "email_sent": false,

@@ -806,7 +806,11 @@ All 434 tests pass against Funes `cbedec6b75e701dac1125759df9ffa74c4ddb57f`
 OMP 19.8.2 adds one persisted shape, a `btw-inject` custom message for `/btw`
 requests passed to the main agent; Funes reads it as complete and skips it like
 other custom messages. On one copied inventory snapshot of 1,478 OMP sources
-both Funes builds report the same outcomes. See the
+both Funes builds report the same outcomes. The collector and daily/weekly
+briefing units now run `.worktrees/update-stable1982/.venv/bin/actomasto`, and
+`config.toml`, `briefings.json` and the source-refresh wrapper pin that Funes
+build; the units stay stopped and disabled, as the user asked. One manual
+source refresh succeeded (1,514 sources). See the
 [verification record](verification/dependencies-20261218-stable1982.json).
 Development assisted by AI (Claude).
 
