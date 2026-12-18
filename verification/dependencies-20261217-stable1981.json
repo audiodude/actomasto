@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "assistance": "Claude",
+  "stack_target": "OMP 19.8.1",
+  "base_revision": "f6329ea",
+  "base_choice": "main (f6329ea, update-stable1970) is the installed 19.7.0 stack; the interrupted update-stable1971 branch had no Actomasto changes",
+  "dependency_refresh": {
+    "command": "uv lock --upgrade",
+    "resolved_packages": 20,
+    "changes": {},
+    "lock_changed": false,
+    "python": "3.13.12",
+    "installation_command": "uv sync --frozen",
+    "executable": "/home/tmoney/code/vibes/actomasto/.worktrees/update-stable1981/.venv/bin/actomasto"
+  },
+  "build": {
+    "command": "uv build",
+    "result": "succeeded"
+  },
+  "tests": {
+    "command": "FUNES_TEST_BIN=/home/tmoney/.local/lib/funes-source/e361c0e4cc0760909b5e270e456080e544a83a7d/funes uv run --frozen pytest -q",
+    "passed": 434,
+    "failed": 0,
+    "funes_revision": "e361c0e4cc0760909b5e270e456080e544a83a7d",
+    "funes_binary_sha256": "65d46a2ba23b935f52e5ab4367f5339f87d7492b9504b54d8c251ee7b4707b3e"
+  },
+  "cli_smoke": {
+    "isolation": "Temporary HOME and XDG directories",
+    "commands": [
+      "actomasto --help",
+      "actomasto briefing --help",
+      "actomasto status --json",
+      "actomasto list --json"
+    ],
+    "all_exit_codes": 0
+  },
+  "funes_source_health": {
+    "probe": "turns(offset 0, limit 1) status per enumerated present OMP source on one snapshot of a copied corpus",
+    "omp_sources": 1472,
+    "before": {
+      "funes_revision": "b05427ffdfc9d46884604d6b697d54ee24ec3b58",
+      "complete": 1284,
+      "incomplete_turn": 93,
+      "missing_session_header": 56,
+      "unknown_content_schema": 32,
+      "incomplete_write": 6,
+      "oversized_source": 1
+    },
+    "after": {
+      "funes_revision": "e361c0e4cc0760909b5e270e456080e544a83a7d",
+      "complete": 1284,
+      "incomplete_turn": 93,
+      "missing_session_header": 56,
+      "unknown_content_schema": 32,
+      "incomplete_write": 6,
+      "oversized_source": 1
+    },
+    "note": "identical per-source outcomes; OMP 19.8.0/19.8.1 add no persisted session shapes"
+  },
+  "safety": {
+    "mastodon_posting": false,
+    "email_sent": false,
+    "hugging_face_uploads_or_publication": false,
+    "memory_uploads_or_publication": false
+  }
+}

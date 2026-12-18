@@ -776,6 +776,21 @@ source refresh succeeded (1,490 sources). See the
 [verification record](verification/dependencies-20261215-stable1970.json).
 Development assisted by AI (Claude).
 
+### December 17 stable 19.8.1 dependency refresh
+
+The `update-stable1981` worktree starts from `f6329ea` (`update-stable1970`,
+the installed 19.7.0 stack; the interrupted 19.7.1 update changed nothing
+here). `uv lock --upgrade` resolves the same 20 packages, so the lock is
+unchanged; `uv sync --frozen` and `uv build` succeed. All 434 tests pass
+against Funes `e361c0e4cc0760909b5e270e456080e544a83a7d` (the upstream `cuda`
+backend merge and a lock refresh; OMP 19.8.x adds no session shapes),
+installed at
+`~/.local/lib/funes-source/e361c0e4cc0760909b5e270e456080e544a83a7d/funes`. On
+one copied inventory snapshot of 1,472 OMP sources both Funes builds report the
+same outcomes. See the
+[verification record](verification/dependencies-20261217-stable1981.json).
+Development assisted by AI (Claude).
+
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
 · [Funes integration](funes-integration-plan.md)
 · [Verification records](verification/)
