@@ -787,7 +787,11 @@ backend merge and a lock refresh; OMP 19.8.x adds no session shapes),
 installed at
 `~/.local/lib/funes-source/e361c0e4cc0760909b5e270e456080e544a83a7d/funes`. On
 one copied inventory snapshot of 1,472 OMP sources both Funes builds report the
-same outcomes. See the
+same outcomes. The collector and daily/weekly briefing units now run
+`.worktrees/update-stable1981/.venv/bin/actomasto`, and `config.toml`,
+`briefings.json` and the source-refresh wrapper pin that Funes build; the units
+stay stopped and disabled, as the user asked. One manual source refresh
+succeeded (1,508 sources). See the
 [verification record](verification/dependencies-20261217-stable1981.json).
 Development assisted by AI (Claude).
 

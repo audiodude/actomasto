@@ -58,6 +58,15 @@
     },
     "note": "identical per-source outcomes; OMP 19.8.0/19.8.1 add no persisted session shapes"
   },
+  "service_cutover": {
+    "collector": "actomasto.service ExecStart -> update-stable1981 executable; left stopped and disabled (paused by the user)",
+    "daily": "actomasto-briefing-daily.service ExecStart -> update-stable1981 executable; timer left disabled per user pause, not run manually",
+    "weekly": "actomasto-briefing-weekly.service ExecStart -> update-stable1981 executable; timer left disabled per user pause, not run manually",
+    "collector_pin": "~/.config/actomasto/config.toml [funes].executable -> e361c0e4 build",
+    "briefing_pin": "~/.config/actomasto/briefings.json funes.executable -> e361c0e4 build",
+    "source_exporter": "~/.local/lib/funes-source/refresh-actomasto -> e361c0e4 build; one manual wrapper run succeeded with 1508 sources (1474 omp, 23 codex, 11 claude), coverage current; funes-source-refresh.timer left disabled per user pause",
+    "backups": "~/.local/state/omp-funes-updates/stable1981/actomasto/"
+  },
   "safety": {
     "mastodon_posting": false,
     "email_sent": false,
