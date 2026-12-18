@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "assistance": "Claude",
+  "stack_target": "OMP 19.8.2",
+  "base_revision": "2f526b1",
+  "base_choice": "main (2f526b1, update-stable1981) is the installed 19.8.1 stack",
+  "dependency_refresh": {
+    "command": "uv lock --upgrade",
+    "resolved_packages": 20,
+    "changes": {},
+    "lock_changed": false,
+    "python": "3.13.12",
+    "installation_command": "uv sync --frozen",
+    "executable": "/home/tmoney/code/vibes/actomasto/.worktrees/update-stable1982/.venv/bin/actomasto"
+  },
+  "build": {
+    "command": "uv build",
+    "result": "succeeded"
+  },
+  "tests": {
+    "command": "FUNES_TEST_BIN=/home/tmoney/.local/lib/funes-source/cbedec6b75e701dac1125759df9ffa74c4ddb57f/funes uv run --frozen pytest -q",
+    "passed": 434,
+    "failed": 0,
+    "funes_revision": "cbedec6b75e701dac1125759df9ffa74c4ddb57f",
+    "funes_binary_sha256": "729b87bbe6494a293e5541636d046a5d3f151810be56f305fa9412a6c4acedcf"
+  },
+  "cli_smoke": {
+    "isolation": "Temporary HOME and XDG directories",
+    "commands": [
+      "actomasto --help",
+      "actomasto briefing --help",
+      "actomasto status --json",
+      "actomasto list --json"
+    ],
+    "all_exit_codes": 0
+  },
+  "funes_source_health": {
+    "probe": "turns(offset 0, limit 1) status per enumerated present OMP source on one snapshot of a copied corpus",
+    "omp_sources": 1478,
+    "before": {
+      "funes_revision": "e361c0e4cc0760909b5e270e456080e544a83a7d",
+      "complete": 1289,
+      "incomplete_turn": 93,
+      "missing_session_header": 57,
+      "unknown_content_schema": 32,
+      "incomplete_write": 6,
+      "oversized_source": 1
+    },
+    "after": {
+      "funes_revision": "cbedec6b75e701dac1125759df9ffa74c4ddb57f",
+      "complete": 1289,
+      "incomplete_turn": 93,
+      "missing_session_header": 57,
+      "unknown_content_schema": 32,
+      "incomplete_write": 6,
+      "oversized_source": 1
+    },
+    "note": "identical per-source outcomes; OMP 19.8.2 adds only the btw-inject custom_message entry, which both builds read as complete and skip like other custom messages"
+  },
+  "safety": {
+    "mastodon_posting": false,
+    "email_sent": false,
+    "hugging_face_uploads_or_publication": false,
+    "memory_uploads_or_publication": false
+  }
+}

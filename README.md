@@ -795,6 +795,21 @@ succeeded (1,508 sources). See the
 [verification record](verification/dependencies-20261217-stable1981.json).
 Development assisted by AI (Claude).
 
+### December 18 stable 19.8.2 dependency refresh
+
+The `update-stable1982` worktree starts from `2f526b1` (`update-stable1981`,
+the installed 19.8.1 stack). `uv lock --upgrade` resolves the same 20
+packages, so the lock is unchanged; `uv sync --frozen` and `uv build` succeed.
+All 434 tests pass against Funes `cbedec6b75e701dac1125759df9ffa74c4ddb57f`
+(a lock refresh: cc 1.15.0), installed at
+`~/.local/lib/funes-source/cbedec6b75e701dac1125759df9ffa74c4ddb57f/funes`.
+OMP 19.8.2 adds one persisted shape, a `btw-inject` custom message for `/btw`
+requests passed to the main agent; Funes reads it as complete and skips it like
+other custom messages. On one copied inventory snapshot of 1,478 OMP sources
+both Funes builds report the same outcomes. See the
+[verification record](verification/dependencies-20261218-stable1982.json).
+Development assisted by AI (Claude).
+
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
 · [Funes integration](funes-integration-plan.md)
 · [Verification records](verification/)
