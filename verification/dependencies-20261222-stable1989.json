@@ -60,6 +60,15 @@
     },
     "note": "identical per-source outcomes; OMP 19.8.9 adds no persisted entry, message or content types since 19.8.2, and a finished transcript written by 19.8.9 reads as complete under both builds"
   },
+  "service_cutover": {
+    "collector": "actomasto.service ExecStart -> update-stable1989 executable; left stopped and disabled (paused by the user)",
+    "daily": "actomasto-briefing-daily.service ExecStart -> update-stable1989 executable; timer left disabled per user pause, not run manually",
+    "weekly": "actomasto-briefing-weekly.service ExecStart -> update-stable1989 executable; timer left disabled per user pause, not run manually",
+    "collector_pin": "~/.config/actomasto/config.toml [funes].executable -> 222729b5 build",
+    "briefing_pin": "~/.config/actomasto/briefings.json funes.executable -> 222729b5 build",
+    "source_exporter": "~/.local/lib/funes-source/refresh-actomasto -> 222729b5 build; one manual wrapper run succeeded with 1535 sources (1500 omp, 23 codex, 12 claude), coverage current; funes-source-refresh.timer left disabled per user pause",
+    "backups": "~/.local/state/omp-funes-updates/stable1989/actomasto/"
+  },
   "safety": {
     "mastodon_posting": false,
     "email_sent": false,

@@ -825,7 +825,11 @@ installed at
 `~/.local/lib/funes-source/222729b5f49921b317efb992d78384d78b2c68df/funes`.
 OMP 19.8.9 adds no persisted entry, message or content types since 19.8.2. On
 one copied inventory snapshot of 1,498 OMP sources both Funes builds report
-the same outcomes. See the
+the same outcomes. The collector and daily/weekly briefing units now run
+`.worktrees/update-stable1989/.venv/bin/actomasto`, and `config.toml`,
+`briefings.json` and the source-refresh wrapper pin that Funes build; the units
+stay stopped and disabled, as the user asked. One manual source refresh
+succeeded (1,535 sources). See the
 [verification record](verification/dependencies-20261222-stable1989.json).
 Development assisted by AI (Claude).
 
