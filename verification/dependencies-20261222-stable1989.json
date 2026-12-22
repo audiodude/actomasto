@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "assistance": "Claude",
+  "stack_target": "OMP 19.8.9",
+  "base_revision": "6f699b5",
+  "base_choice": "main (6f699b5, update-stable1982) is the installed 19.8.2 stack",
+  "dependency_refresh": {
+    "command": "uv lock --upgrade",
+    "resolved_packages": 20,
+    "changes": {
+      "pygments": "2.21.0 -> 2.21.1"
+    },
+    "lock_changed": true,
+    "python": "3.13.12",
+    "installation_command": "uv sync --frozen",
+    "executable": "/home/tmoney/code/vibes/actomasto/.worktrees/update-stable1989/.venv/bin/actomasto"
+  },
+  "build": {
+    "command": "uv build",
+    "result": "succeeded"
+  },
+  "tests": {
+    "command": "FUNES_TEST_BIN=/home/tmoney/.local/lib/funes-source/222729b5f49921b317efb992d78384d78b2c68df/funes uv run --frozen pytest -q",
+    "passed": 434,
+    "failed": 0,
+    "funes_revision": "222729b5f49921b317efb992d78384d78b2c68df",
+    "funes_binary_sha256": "c549119cd344d13fb9bf751e44c1454449b34f2a7271490d021b384b3b918909"
+  },
+  "cli_smoke": {
+    "isolation": "Temporary HOME and XDG directories",
+    "commands": [
+      "actomasto --help",
+      "actomasto briefing --help",
+      "actomasto status --json",
+      "actomasto list --json"
+    ],
+    "all_exit_codes": 0
+  },
+  "funes_source_health": {
+    "probe": "turns(offset 0, limit 1) status per enumerated present OMP source on one snapshot of a copied corpus",
+    "omp_sources": 1498,
+    "before": {
+      "funes_revision": "cbedec6b75e701dac1125759df9ffa74c4ddb57f",
+      "complete": 1304,
+      "incomplete_turn": 93,
+      "missing_session_header": 62,
+      "unknown_content_schema": 32,
+      "incomplete_write": 6,
+      "oversized_source": 1
+    },
+    "after": {
+      "funes_revision": "222729b5f49921b317efb992d78384d78b2c68df",
+      "complete": 1304,
+      "incomplete_turn": 93,
+      "missing_session_header": 62,
+      "unknown_content_schema": 32,
+      "incomplete_write": 6,
+      "oversized_source": 1
+    },
+    "note": "identical per-source outcomes; OMP 19.8.9 adds no persisted entry, message or content types since 19.8.2, and a finished transcript written by 19.8.9 reads as complete under both builds"
+  },
+  "safety": {
+    "mastodon_posting": false,
+    "email_sent": false,
+    "hugging_face_uploads_or_publication": false,
+    "memory_uploads_or_publication": false
+  }
+}

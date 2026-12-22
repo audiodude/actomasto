@@ -814,6 +814,21 @@ source refresh succeeded (1,514 sources). See the
 [verification record](verification/dependencies-20261218-stable1982.json).
 Development assisted by AI (Claude).
 
+### December 22 stable 19.8.9 dependency refresh
+
+The `update-stable1989` worktree starts from `6f699b5` (`update-stable1982`,
+the installed 19.8.2 stack). `uv lock --upgrade` resolves 20 packages and
+moves one (pygments 2.21.1); `uv sync --frozen` and `uv build` succeed. All
+434 tests pass against Funes `222729b5f49921b317efb992d78384d78b2c68df` (a
+lock refresh: rmcp 3.17.0, tokio 1.55.0 and nine other semver bumps),
+installed at
+`~/.local/lib/funes-source/222729b5f49921b317efb992d78384d78b2c68df/funes`.
+OMP 19.8.9 adds no persisted entry, message or content types since 19.8.2. On
+one copied inventory snapshot of 1,498 OMP sources both Funes builds report
+the same outcomes. See the
+[verification record](verification/dependencies-20261222-stable1989.json).
+Development assisted by AI (Claude).
+
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
 · [Funes integration](funes-integration-plan.md)
 · [Verification records](verification/)
