@@ -833,6 +833,20 @@ succeeded (1,535 sources). See the
 [verification record](verification/dependencies-20261222-stable1989.json).
 Development assisted by AI (Claude).
 
+### December 24 stable 19.8.14 dependency refresh
+
+The `update-stable19814` worktree starts from `814a2d8` (`update-stable1989`,
+the installed 19.8.9 stack). `uv lock --upgrade` resolves 20 packages with no
+changes; `uv sync --frozen` and `uv build` succeed. All 434 tests pass against
+Funes `82692b9047fd07c50612597f50e7249d3e266fb6`, installed at
+`~/.local/lib/funes-source/82692b9047fd07c50612597f50e7249d3e266fb6/funes`.
+That build accepts transcript fields the previous one rejected: three added by
+OMP 19.8.14 and two already written by 19.8.9. On one copied inventory snapshot
+of 1,508 OMP sources, four rejected transcripts now read as complete and every
+other outcome is unchanged. See the
+[verification record](verification/dependencies-20261224-stable19814.json).
+Development assisted by AI (Claude).
+
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
 · [Funes integration](funes-integration-plan.md)
 · [Verification records](verification/)

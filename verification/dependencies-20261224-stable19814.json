@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "assistance": "Claude",
+  "stack_target": "OMP 19.8.14",
+  "base_revision": "814a2d8",
+  "base_choice": "main (814a2d8, update-stable1989) is the installed 19.8.9 stack",
+  "dependency_refresh": {
+    "command": "uv lock --upgrade",
+    "resolved_packages": 20,
+    "changes": {},
+    "lock_changed": false,
+    "python": "3.13.12",
+    "installation_command": "uv sync --frozen",
+    "executable": "/home/tmoney/code/vibes/actomasto/.worktrees/update-stable19814/.venv/bin/actomasto"
+  },
+  "build": {
+    "command": "uv build",
+    "result": "succeeded"
+  },
+  "tests": {
+    "command": "FUNES_TEST_BIN=/home/tmoney/.local/lib/funes-source/82692b9047fd07c50612597f50e7249d3e266fb6/funes uv run --frozen pytest -q",
+    "passed": 434,
+    "failed": 0,
+    "funes_revision": "82692b9047fd07c50612597f50e7249d3e266fb6",
+    "funes_binary_sha256": "4b07d64d50de03d92ac0098db42b5ddea116f995ee24f281153db544eccae1e0"
+  },
+  "cli_smoke": {
+    "isolation": "Temporary HOME and XDG directories",
+    "commands": [
+      "actomasto --help",
+      "actomasto briefing --help",
+      "actomasto status --json",
+      "actomasto list --json"
+    ],
+    "all_exit_codes": 0
+  },
+  "funes_source_health": {
+    "probe": "turns(offset 0, limit 1) status per enumerated present OMP source on one snapshot of a copied corpus",
+    "omp_sources": 1508,
+    "before": {
+      "funes_revision": "222729b5f49921b317efb992d78384d78b2c68df",
+      "complete": 1308,
+      "incomplete_turn": 93,
+      "missing_session_header": 64,
+      "unknown_content_schema": 36,
+      "incomplete_write": 6,
+      "oversized_source": 1
+    },
+    "after": {
+      "funes_revision": "82692b9047fd07c50612597f50e7249d3e266fb6",
+      "complete": 1312,
+      "incomplete_turn": 93,
+      "missing_session_header": 64,
+      "unknown_content_schema": 32,
+      "incomplete_write": 6,
+      "oversized_source": 1
+    },
+    "note": "four transcripts moved from unknown_content_schema to complete (noop tool results and subagent parentEffortCeiling, both written by OMP 19.8.9); every other outcome is identical. The new build also accepts the restoredMarkup, errorRequiresCompaction and sampling doses fields added by OMP 19.8.14"
+  },
+  "safety": {
+    "mastodon_posting": false,
+    "email_sent": false,
+    "hugging_face_uploads_or_publication": false,
+    "memory_uploads_or_publication": false
+  }
+}
