@@ -58,6 +58,15 @@
     },
     "note": "four transcripts moved from unknown_content_schema to complete (noop tool results and subagent parentEffortCeiling, both written by OMP 19.8.9); every other outcome is identical. The new build also accepts the restoredMarkup, errorRequiresCompaction and sampling doses fields added by OMP 19.8.14"
   },
+  "service_cutover": {
+    "collector": "actomasto.service ExecStart -> update-stable19814 executable; left stopped and disabled (paused by the user)",
+    "daily": "actomasto-briefing-daily.service ExecStart -> update-stable19814 executable; timer left disabled, not run",
+    "weekly": "actomasto-briefing-weekly.service ExecStart -> update-stable19814 executable; timer left disabled, not run",
+    "collector_pin": "~/.config/actomasto/config.toml [funes].executable -> 82692b90 build",
+    "briefing_pin": "~/.config/actomasto/briefings.json funes.executable -> 82692b90 build",
+    "source_exporter": "~/.local/lib/funes-source/refresh-actomasto -> 82692b90 build; one manual run succeeded with 1543 sources (1508 omp, 23 codex, 12 claude), coverage current; timer left disabled",
+    "backups": "~/.local/state/omp-funes-updates/stable19814/actomasto/"
+  },
   "safety": {
     "mastodon_posting": false,
     "email_sent": false,

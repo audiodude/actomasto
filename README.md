@@ -843,7 +843,11 @@ Funes `82692b9047fd07c50612597f50e7249d3e266fb6`, installed at
 That build accepts transcript fields the previous one rejected: three added by
 OMP 19.8.14 and two already written by 19.8.9. On one copied inventory snapshot
 of 1,508 OMP sources, four rejected transcripts now read as complete and every
-other outcome is unchanged. See the
+other outcome is unchanged. The collector and daily/weekly briefing units now
+run `.worktrees/update-stable19814/.venv/bin/actomasto`, and `config.toml`,
+`briefings.json` and the source-refresh wrapper pin that Funes build; the units
+stay stopped and disabled, as the user asked. One manual source refresh
+succeeded (1,543 sources). See the
 [verification record](verification/dependencies-20261224-stable19814.json).
 Development assisted by AI (Claude).
 
