@@ -851,6 +851,19 @@ succeeded (1,543 sources). See the
 [verification record](verification/dependencies-20261224-stable19814.json).
 Development assisted by AI (Claude).
 
+### December 30 stable 19.9.0 dependency refresh
+
+The `update-stable1990` worktree starts from `2d44736` (`update-stable19814`,
+the installed 19.8.14 stack). `uv lock --upgrade` moves anyio to 4.17.0;
+`uv sync --frozen` and `uv build` succeed. All 434 tests pass against Funes
+`bfe3b496fc56cea2c4385c5a29f2863edfdc9109`, installed at
+`~/.local/lib/funes-source/bfe3b496fc56cea2c4385c5a29f2863edfdc9109/funes`.
+That build accepts three transcript fields added by OMP 19.9.0 that the previous
+one rejected. On one copied inventory snapshot of 1,517 OMP sources, every
+outcome is unchanged. See the
+[verification record](verification/dependencies-20261230-stable1990.json).
+Development assisted by AI (Claude).
+
 [Detailed operation and architecture](mastodon-activity-app-notes.md#14-running-the-implementation)
 · [Funes integration](funes-integration-plan.md)
 · [Verification records](verification/)
