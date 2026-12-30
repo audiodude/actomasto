@@ -60,6 +60,15 @@
     },
     "note": "every per-source outcome is identical; no stored session carries the new fields yet. The new build also accepts redefined tool definitions in requestControls.tools and responsesToolControls and fileSize in video metadata, all added by OMP 19.9.0"
   },
+  "service_cutover": {
+    "collector": "actomasto.service ExecStart -> update-stable1990 executable; left stopped and disabled (paused by the user)",
+    "daily": "actomasto-briefing-daily.service ExecStart -> update-stable1990 executable; timer left disabled, not run",
+    "weekly": "actomasto-briefing-weekly.service ExecStart -> update-stable1990 executable; timer left disabled, not run",
+    "collector_pin": "~/.config/actomasto/config.toml [funes].executable -> bfe3b496 build",
+    "briefing_pin": "~/.config/actomasto/briefings.json funes.executable -> bfe3b496 build",
+    "source_exporter": "~/.local/lib/funes-source/refresh-actomasto -> bfe3b496 build; one manual run succeeded with 1552 sources (1517 omp, 23 codex, 12 claude), coverage current; timer left disabled",
+    "backups": "~/.local/state/omp-funes-updates/stable1990/actomasto/"
+  },
   "safety": {
     "mastodon_posting": false,
     "email_sent": false,

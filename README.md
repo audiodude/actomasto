@@ -860,7 +860,11 @@ the installed 19.8.14 stack). `uv lock --upgrade` moves anyio to 4.17.0;
 `~/.local/lib/funes-source/bfe3b496fc56cea2c4385c5a29f2863edfdc9109/funes`.
 That build accepts three transcript fields added by OMP 19.9.0 that the previous
 one rejected. On one copied inventory snapshot of 1,517 OMP sources, every
-outcome is unchanged. See the
+outcome is unchanged. The collector and daily/weekly briefing units now run
+`.worktrees/update-stable1990/.venv/bin/actomasto`, and `config.toml`,
+`briefings.json` and the source-refresh wrapper pin that Funes build; the units
+stay stopped and disabled, as the user asked. One manual source refresh
+succeeded (1,552 sources). See the
 [verification record](verification/dependencies-20261230-stable1990.json).
 Development assisted by AI (Claude).
 
